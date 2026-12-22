@@ -1,8 +1,8 @@
-/* each process owns one 4096-byte qubit register. each call handles one
+/* each process owns one 4096-byte qbit register. each call handles one
  * complete frame, most significant bit first. the public schedule adds
  * no secrecy. dropped bits or mismatched frame boundaries corrupt output.
  * the caller must authenticate recovered bytes before accepting them. */
-#include "qubit.h"
+#include "qbit.h"
 #include <limits.h>
 #include <stddef.h>
 

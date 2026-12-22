@@ -1,7 +1,7 @@
 /* Exact one- or two-register GHZ simulation. Each local state uses
  * complementary strings. The joint state adds one bilinear phase sign.
  * See proofs/lean/model.lean and proofs/lean/link.lean. */
-#include "qubit.h"
+#include "qbit.h"
 
 #define RADIX UINT64_C(1000000000000000)
 #define ONE UINT32_C(0x3f800000)

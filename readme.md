@@ -22,7 +22,7 @@ make check
 make verify
 ```
 
-the clock demo uses node 20 or later and the bundled [qubit](https://git.colony.technology/qubit) wasm. the file experiment also needs python 3.9 or later, a c11 compiler, make and libsodium with ristretto255. `make verify` adds lean 4.35.0. no package downloads occur inside the experiments.
+the clock demo uses node 20 or later and the bundled [qbit](https://git.colony.technology/colonytech/qbit) wasm. the file experiment also needs python 3.9 or later, a c11 compiler, make and libsodium with ristretto255. `make verify` adds lean 4.35.0. no package downloads occur inside the experiments.
 
 ## a private clock
 
@@ -54,7 +54,7 @@ after both runs have finished, collect both output directories on a comparison h
 
 ### the quantum control
 
-the silicon clock above uses two local simulators. a separate exact calculation considers the entangled state family from qubit. let $r,s$ label the two branches on each side and $p,q$ be local quarter turns.
+the silicon clock above uses two local simulators. a separate exact calculation considers the entangled state family from qbit. let $r,s$ label the two branches on each side and $p,q$ be local quarter turns.
 
 $$
 c_{rs}=i^{pr+qs+2rs}/2.
@@ -106,6 +106,6 @@ compact receipts can also be made by the sender. bound receipts add receiver key
 
 ## sources and mark
 
-the vendored qubit sources and wasm match commit `8e954f205bd9f68542c24d9dc7cb5c46ba5e770d`. [phase.c](native/phase.c) uses its single-register abi. [check.py](tools/check.py) exercises both receipt sizes, fresh and repeated sessions, binary recovery, absent replies and rejected inputs.
+the vendored qbit sources and wasm match commit `329028ec896c70eb1674e97bb59c9975f12b9aaa` (canonical rename from `8e954f205bd9f68542c24d9dc7cb5c46ba5e770d`). [phase.c](native/phase.c) uses its single-register abi. [check.py](tools/check.py) exercises both receipt sizes, fresh and repeated sessions, binary recovery, absent replies and rejected inputs.
 
 the mark draws the truth table of `recover`. the top disk is the wire sample, the lower left is the updated local parity and the lower right is the previous difference. the ink covers the three single inputs and the triple intersection. each pair of circles meets at right angles. the centers form an equilateral triangle of side $\sqrt{2}r$. the width fixes $r=377/(2+\sqrt{2})$.

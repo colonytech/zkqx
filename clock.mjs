@@ -1,4 +1,4 @@
-// A single qubit instance per process. Its only external input after
+// A single qbit instance per process. Its only external input after
 // initialization is a local random choice on a. b receives no wire samples.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
@@ -13,7 +13,7 @@ const bytes=8192;
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const schedule=createHash('shake256',{outputLength:bytes})
   .update('zkqx/pair-clock/v1').update(seed).digest();
-const module=new WebAssembly.Module(readFileSync(new URL('./vendor/qubit/qubit.wasm',import.meta.url)));
+const module=new WebAssembly.Module(readFileSync(new URL('./vendor/qbit/qbit.wasm',import.meta.url)));
 assert.equal(WebAssembly.Module.imports(module).length,0);
 const q=new WebAssembly.Instance(module,{}).exports;
 const radix=10n**15n;

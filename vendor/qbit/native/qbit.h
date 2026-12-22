@@ -1,5 +1,5 @@
-#ifndef QUBIT_H
-#define QUBIT_H
+#ifndef QBIT_H
+#define QBIT_H
 #include <stdint.h>
 
 /* Two base-10^15 digits. Sizes are inclusive through (10^15, 0).

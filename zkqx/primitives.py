@@ -1,4 +1,4 @@
-"""minimal typed bindings to installed libsodium and the local qubit codec."""
+"""minimal typed bindings to installed libsodium and the local qbit codec."""
 import ctypes as ct
 from ctypes.util import find_library
 from pathlib import Path
