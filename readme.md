@@ -6,9 +6,11 @@
 
 # zkqx
 
-can a clock shared by two isolated machines carry a choice made after setup?
+**two isolated processes agreed on all 65,536 clock ticks. they exchanged zero application bytes during the run.**
 
-two runs used the same 32-byte seed. the m1 changed **32,729** of its 65,536 private choices. the ubuntu trace changed **zero** bits. the two sides could predict their common clock. reading the new choices required comparing their records afterward.
+the m1 and ubuntu processes each started with the same 32-byte seed. on the second run, the m1 changed **32,729** of its private choices. the ubuntu trace stayed identical, bit for bit. comparing the two records after each run recovered **all 65,536 choices**. the clock is shared. each new choice stays local until the records meet.
+
+zkqx also gives the sender a way to verify receipt. the file exchange carries the encrypted message forward and a 64-byte or 96-byte proof back.
 
 [clock results](evidence/clock.json) · [local receipt results](evidence/receipt.json) · [lean model](proofs/lean/boundary.lean)
 
@@ -37,7 +39,7 @@ after initialization, a chooses a local random bit at each logical tick from a f
 | choices recovered by later comparison | 65,536 | 65,536 |
 | application bytes between running roles | 0 | 0 |
 
-the macos process ran with networking denied. the ubuntu process had a private network namespace with loopback only and zero packets. the machines remained under remote management. deployment and collection used that management plane. the clock run establishes process isolation on classical computers. physical air-gap certification and a hardware entanglement experiment are outside its scope.
+the experiment isolated two software processes on managed classical computers. the macos sandbox blocked networking. the ubuntu namespace exposed loopback alone and recorded zero packets. a separate management connection provisioned the hosts and collected the sealed traces afterward. the quantum calculation below runs on the state model.
 
 ### repeat on two machines
 
@@ -66,7 +68,7 @@ $$
 \rho_b(s,t)=\sum_r c_{rs}\overline{c_{rt}}=\tfrac12 [s=t].
 $$
 
-[boundary.lean](proofs/lean/boundary.lean) computes both partial traces using exact integer pairs. it checks the sign change, proves the receiver state is invariant under every sender phase, and shows why a missing reply leaves a dropped message indistinguishable from a lost receipt in this model. the finite calculation is the evidence for this family. a chance-level score alone would be insufficient.
+[boundary.lean](proofs/lean/boundary.lean) computes both partial traces using exact integer pairs. it checks the sign change, proves the receiver state is invariant under every sender phase, and shows why a missing reply leaves a dropped message indistinguishable from a lost receipt in this model. the parity counts above measure two runs. the partial trace proves the invariant for every phase in this state family.
 
 ## receipt control
 
@@ -77,7 +79,7 @@ this second experiment supplies an explicit channel through files. all test comm
 | compact | 64 | n + 16 | 64 | 145 |
 | bound | 96 | n + 16 | 96 | 209 |
 
-counts are raw bytes. n is the plaintext length. a hex display doubles the displayed length of setup fields. counts exclude transport framing, code installation and the trusted delivery of the initial public keys. these are measured formats. no optimality claim is made.
+the table gives the measured application bytes for each format. for a plaintext of n bytes, the first exchange takes n + 144 bytes in compact mode or n + 208 bytes in bound mode. the totals include raw setup bytes. a hex display uses two characters per byte. transport framing, software installation and trusted key delivery are separate costs.
 
 ```sh
 make
@@ -102,7 +104,9 @@ authenticate both setup records out of band. use fresh keys for every frame, inc
 3. both sides derive a scalar $w$ from the recovered plaintext and the exact session and frame using keyed blake2b and [ristretto255](https://libsodium.gitbook.io/doc/advanced/point-arithmetic/ristretto) reduction. the sender keeps $wG$ as its expected statement. the receiver authenticates and decrypts before producing a proof. the cli writes the result before releasing the reply.
 4. compact mode proves knowledge of the discrete log of $wG$. bound mode also proves knowledge of a separate receiver setup secret $x$ for $xG$. the [schnorr construction](https://www.rfc-editor.org/rfc/rfc8235.html) uses one fiat–shamir challenge over the ordered statement, frame context and fresh commitments. each scalar occupies 32 bytes. the verifier reconstructs commitments from the challenge and responses.
 
-compact receipts can also be made by the sender. bound receipts add receiver key possession under authenticated setup. the statement covers knowledge of these scalars in this session. the derivation of the witness from decryption is enforced by the reference program, outside the proof relation. neither mode proves a human read a message, guarantees durable storage, authenticates hardware, guarantees availability or supplies a transferable proof of the event. the proofs have no independent security review. the lean byte and state proofs cover functional properties only.
+the sender can also produce a compact receipt. the bound form adds proof of receiver key possession under authenticated setup. the proof establishes knowledge of the stated scalars for this session. the reference program enforces the link between decryption and the witness.
+
+the designated verifier can check the receipt locally. the receipt gives a third party no transferable evidence of delivery. hardware identity, durable storage, availability and human attention each require separate evidence. lean checks byte counts and state transitions. independent security review remains pending. use synthetic data.
 
 ## sources and mark
 
