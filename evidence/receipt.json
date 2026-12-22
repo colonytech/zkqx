@@ -1,0 +1,47 @@
+{
+  "experiment": "separate local file controls",
+  "targets": [
+    "m1 macos arm64 libsodium 1.0.22",
+    "ubuntu x86_64 libsodium 1.0.18",
+    "linux x86_64 scratch"
+  ],
+  "unit": "raw application bytes",
+  "observations": [
+    {
+      "mode": "compact",
+      "setup": 64,
+      "forward": [
+        17,
+        274
+      ],
+      "replies": [
+        64,
+        64
+      ],
+      "payload": [
+        1,
+        258
+      ],
+      "status": "pass"
+    },
+    {
+      "mode": "bound",
+      "setup": 96,
+      "forward": [
+        17,
+        274
+      ],
+      "replies": [
+        96,
+        96
+      ],
+      "payload": [
+        1,
+        258
+      ],
+      "status": "pass"
+    }
+  ],
+  "assurance": "functional checks, no security certification",
+  "scope": "one host at a time, each command runs in a fresh process. no test packets passed between hosts."
+}

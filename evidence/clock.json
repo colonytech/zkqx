@@ -1,0 +1,83 @@
+{
+  "experiment": "zkqx private clock",
+  "setup_seed_bytes": 32,
+  "shared_code": "qubit 8e954f205bd9f68542c24d9dc7cb5c46ba5e770d",
+  "sender": "apple silicon m1 arm64 / macos sandbox with network denied",
+  "receiver": "ubuntu x86_64 / isolated linux network namespace with only loopback",
+  "control": "provisioning and post-run readback over a separate management plane",
+  "scope": "isolated processes on managed hosts. no claim of physical air gap or hardware entanglement",
+  "application_bytes_between_running_endpoints": 0,
+  "receiver_loopback_packets": 0,
+  "observations": [
+    {
+      "run": 1,
+      "commitments": [
+        {
+          "role": "a",
+          "ticks": 65536,
+          "seed_commitment": "fe746c02faca2c84beeb0887af1388ec07546e64afe37e1c3217dfb073542ae0",
+          "trace_commitment": "b192ffb03270571cc51e5e017e873c1de38eab510d8563a184133e589f3db4bd",
+          "choice_commitment": "2b275c7dec2584bd051f9d359f4868cb0d7a7260f52c9efc2bc225bdee721509",
+          "state_bytes": 4096,
+          "imports": 0,
+          "restored": true
+        },
+        {
+          "role": "b",
+          "ticks": 65536,
+          "seed_commitment": "fe746c02faca2c84beeb0887af1388ec07546e64afe37e1c3217dfb073542ae0",
+          "trace_commitment": "aaf7cbfcd700c4151c14b17c501e1732202b9d9a4e050c577b79239e67907c9b",
+          "choice_commitment": null,
+          "state_bytes": 4096,
+          "imports": 0,
+          "restored": true
+        }
+      ],
+      "post_run": {
+        "ticks": 65536,
+        "receiver_parity_as_guess": 32798,
+        "agreed_clock_after_removing_local_shift": 65536,
+        "recovered_after_comparing_traces": 65536,
+        "post_run_trace_bytes_each": 8192
+      }
+    },
+    {
+      "run": 2,
+      "commitments": [
+        {
+          "role": "a",
+          "ticks": 65536,
+          "seed_commitment": "fe746c02faca2c84beeb0887af1388ec07546e64afe37e1c3217dfb073542ae0",
+          "trace_commitment": "11b4270fbdcada26406dfb1610470c7c12643192766dac47c39606980b6eab44",
+          "choice_commitment": "e032ca1b5b72b69019395b7dea777403efb2a00de170ea0ab11efd3b5ed5204a",
+          "state_bytes": 4096,
+          "imports": 0,
+          "restored": true
+        },
+        {
+          "role": "b",
+          "ticks": 65536,
+          "seed_commitment": "fe746c02faca2c84beeb0887af1388ec07546e64afe37e1c3217dfb073542ae0",
+          "trace_commitment": "aaf7cbfcd700c4151c14b17c501e1732202b9d9a4e050c577b79239e67907c9b",
+          "choice_commitment": null,
+          "state_bytes": 4096,
+          "imports": 0,
+          "restored": true
+        }
+      ],
+      "post_run": {
+        "ticks": 65536,
+        "receiver_parity_as_guess": 32885,
+        "agreed_clock_after_removing_local_shift": 65536,
+        "recovered_after_comparing_traces": 65536,
+        "post_run_trace_bytes_each": 8192
+      }
+    }
+  ],
+  "repeat_hamming_distances": {
+    "a/a.bin": 32729,
+    "a/choice.bin": 32729,
+    "b/b.bin": 0
+  },
+  "accounting": "post-run comparison reads 8192 bytes per trace and an additional 8192 bytes of ground truth from a per run. a local trace alone contains no new remote choices."
+}
