@@ -22,7 +22,7 @@ make check
 make verify
 ```
 
-the clock demo uses node 20 or later and the bundled [qbit](https://git.colony.technology/colonytech/qbit) wasm. the file experiment also needs python 3.9 or later, a c11 compiler, make and libsodium with ristretto255. `make verify` adds lean 4.35.0. no package downloads occur inside the experiments.
+the clock demo uses node 20 or later and the bundled [qbit](https://git.colony.technology/qbit) wasm. the file experiment also needs python 3.9 or later, a c11 compiler, make and libsodium with ristretto255. `make verify` adds lean 4.35.0. no package downloads occur inside the experiments.
 
 ## a private clock
 
