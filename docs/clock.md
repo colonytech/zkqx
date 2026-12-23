@@ -2,7 +2,7 @@
 
 [protocol](protocol.md) · [recorded runs](../evidence/clock.json) · [lean model](../proofs/lean/boundary.lean)
 
-the m1 and ubuntu processes start with the same 32-byte seed. after setup the sender chooses one private bit at each tick. the two machines seal their traces independently. comparison of the traces recovers the sender’s choices.
+the m1 and ubuntu processes advanced through 65,536 local ticks with zero application bytes between them. the two machines sealed their traces independently. comparing the traces afterward recovered all 65,536 choices. the processes start with the same 32-byte seed, then the sender chooses one private bit at each tick.
 
 on the second run the sender changed 32,729 choices. the receiver reproduced its first trace bit for bit. the schedule advances locally at both ends. the comparison step needs both records.
 

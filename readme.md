@@ -8,9 +8,9 @@
 
 **zero knowledge quantum exchange protocol**
 
-two [qbit](https://git.colony.technology/qbit) registers advance on the same clock. the sender writes the encrypted message into the phase of one register. the receiver reads it back against the other.
+send an encrypted message and verify its receipt. the receiver authenticates the frame, writes the message and sends back a 96-byte bound proof or a 64-byte compact proof. the sender checks the proof against the statement it kept at sealing.
 
-one parity sample crosses per encrypted bit. the receiver authenticates the frame, writes the message and sends back a proof. the sender checks it against the statement it kept at sealing.
+two [qbit](https://git.colony.technology/qbit) registers advance on the same clock. one parity sample carries each bit of the encrypted frame.
 
 [protocol](docs/protocol.md) · [run the exchange](docs/protocol.md#run-the-exchange) · [lean proofs](proofs/lean/boundary.lean) · [two-machine clock](docs/clock.md)
 
@@ -58,4 +58,4 @@ make verify
 
 use synthetic data for the reference implementation pending independent security review. use python 3.9 or later, node 20 or later, make, a c11 compiler, libsodium with ristretto255 and lean 4.35.0. `make check` runs both receipt modes and the local clock. `make verify` also checks the lean declarations.
 
-the [two-machine run](docs/clock.md) measures the clock independently. the m1 and ubuntu processes advanced through 65,536 ticks with zero application bytes between them. comparison of their sealed records recovered all 65,536 choices. zkqx/1 packs the samples into the forward frame.
+in the [two-machine clock test](docs/clock.md), the m1 and ubuntu processes advanced through 65,536 ticks with zero application bytes between them. comparing their sealed records afterward recovered all 65,536 choices. zkqx/1 sends its samples in the forward frame.
