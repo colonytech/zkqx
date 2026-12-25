@@ -31,7 +31,7 @@ let $t_i$ be the scheduled turn and $c_i$ the next bit of the authenticated ciph
 | compare | $d_i = w_i \oplus b_i$ |
 | recover | $c_i = d_i \oplus d_{i-1}$ |
 
-the scheduled turn occurs twice in the difference. the change in that difference gives the encrypted bit. this is the [three-input mark](primitive.md).
+the scheduled turn occurs twice in the difference. the change in that difference gives the encrypted bit, matching the [three-input mark](primitive.md).
 
 ### one octet
 
