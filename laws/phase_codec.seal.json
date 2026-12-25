@@ -1,0 +1,6 @@
+{"glean": "0.8.0", "world": "zkqx_phase", "closed": true, "bytes": "sizeof(uint8_t) * (64) + sizeof(uint8_t) * (64) + sizeof(uint32_t) * (1)",
+ "registers": [{"name": "plain", "type": "uint8_t", "from": 0, "numbers": 256, "laid": ["64"]}, {"name": "wire", "type": "uint8_t", "from": 0, "numbers": 256, "laid": ["64"]}, {"name": "phase", "type": "uint32_t", "from": 0, "numbers": 4294967296, "laid": ["1"]}],
+ "lent": [],
+ "fns": ["zk_sched"],
+ "laws": [{"name": "phase_frame", "given": "zkqx_phase *w, int64_t len", "rungs": 0, "borrows": 0, "strung": 0, "asks": []}],
+ "foreign": []}
